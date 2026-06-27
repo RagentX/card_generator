@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FEBEST Card Specs</title>
+
+    <style>
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Regular.ttf');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Medium.ttf');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-SemiBold.ttf');
+            font-weight: 600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        body {
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .card {
+            position: relative;
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .article {
+            position: absolute;
+            left: 40px;
+            top: 233px;
+            padding: 4px 14px;
+            border: 3px solid #302729;
+            border-radius: 18px;
+            color: #302729;
+            font-size: 24px;
+            font-weight: 500;
+            z-index: 3;
+        }
+
+        .title {
+            position: absolute;
+            left: 40px;
+            top: 288px;
+            width: 820px;
+            color: #2d2527;
+            font-size: 70px;
+            font-weight: 600;
+            line-height: 0.95;
+            text-transform: uppercase;
+            z-index: 3;
+        }
+
+        /* =======================
+           логотип
+        ======================= */
+
+        .logo-image {
+
+            position: absolute;
+
+            width: 330px;
+            height: 85px;
+            top: 60px;
+            left: 40px;
+
+            object-fit: contain;
+
+            z-index: 4;
+        }
+
+        .gradient-line {
+            position: absolute;
+            left: 40px;
+            top: 165px;
+
+            width: 820px;
+            height: 3px;
+
+            background: linear-gradient(
+                90deg,
+                #F93822 0%,
+                rgba(249, 56, 34, 0) 100%
+            );
+        }
+
+        /* =======================
+           Затемняющий слой
+        ======================= */
+
+        .gray-rect {
+            position: absolute;
+            width: 900px;
+            height: 1200px;
+            background: rgba(0, 0, 0, 0.04);
+            z-index: 2;
+        }
+
+        /* =======================
+           Фоновое изображение
+        ======================= */
+
+        .bg-image {
+            position: absolute;
+
+            width: 1104px;
+            height: 650px;
+            top: 566px;
+            left: -135px;
+
+            object-fit: contain;
+
+            z-index: 1;
+
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 5%,
+                black 100%
+            );
+
+            mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 5%,
+                black 100%
+            );
+        }
+
+        /* Блок характеристик*/
+        .specs {
+            position: absolute;
+            left: 40px;
+            top: 371px;
+
+            width: 820px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 260px);
+            grid-auto-rows: 260px;
+
+            gap: 20px;
+
+            z-index: 4;
+        }
+
+        .spec-card {
+            position: relative;
+
+            width: 260px;
+            height: 260px;
+
+            padding: 32px;
+
+            background: #FFFFFF;
+
+            border: 1.5px solid #E7E7E7;
+            border-radius: 20px 0;
+        }
+
+        .spec-title {
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 120%;
+
+            color: #000000;
+        }
+
+        .spec-number {
+            position: absolute;
+            left: 32px;
+            bottom: 30px;
+
+            font-size: 50px;
+            font-weight: 600;
+            line-height: 120%;
+
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img class="logo-image">
+
+    <div class="gradient-line"></div>
+
+    <div class="gray-rect"></div>
+
+    <div class="bg"></div>
+
+    <div class="article"></div>
+
+    <div class="title"></div>
+
+    <div class="specs" id="specs-list"></div>
+
+    <img class='bg-image'>
+
+</div>
+
+<script>
+    try {
+        const data = window.__CARD_DATA__ || {};
+
+        if (data.background) {
+            document.querySelector('.bg').style.backgroundImage =
+                `url('${data.background}')`;
+        }
+
+        document.querySelector('.article').textContent =
+            data.article || '!!АРТИКУЛ!!';
+
+        document.querySelector('.title').textContent =
+            data.title || '!!ЗАГОЛОВОК!!';
+
+        const specs = data.specs || [
+            {
+                value: "12,3",
+                label: "ВНУТРЕННИЙ<br>ДИАМЕТР, ММ"
+            },
+            {
+                value: "40",
+                label: "НАРУЖНЫЙ<br>ДИАМЕТР, ММ"
+            },
+            {
+                value: "50",
+                label: "ДЛИНА, ММ"
+            },
+            {
+                value: "12,3",
+                label: "ВНУТРЕННИЙ<br>ДИАМЕТР, ММ"
+            },
+            {
+                value: "40",
+                label: "НАРУЖНЫЙ<br>ДИАМЕТР, ММ"
+            },
+            {
+                value: "50",
+                label: "ДЛИНА, ММ"
+            },
+            {
+                value: "12,3",
+                label: "ВНУТРЕННИЙ<br>ДИАМЕТР, ММ"
+            }
+        ].slice(0, 9);
+
+        /* Логотип*/
+
+        if(data.logoImage){
+            document.querySelector('.logo-image').src =
+                data.logoImage;
+        }
+        else{
+            document.querySelector('.logo-image').src =
+                "images/logo.png";
+        }
+
+        /* фоновое изобажение*/
+        if(data.bgImage){
+            document.querySelector('.bg-image').src =
+                data.bgImage;
+        }
+        else{
+            document.querySelector('.bg-image').src =
+                "images/bg3.png";
+        }
+
+        let html = '';
+
+        for (const spec of specs) {
+            html += `
+                <div class="spec-card">
+                    <div class="spec-title">${spec.label}</div>
+                    <div class="spec-number">${spec.value}</div>
+                </div>
+            `;
+        }
+
+        document.getElementById('specs-list').innerHTML = html;
+
+        window.__CARD_READY__ = true;
+    }
+    catch (error) {
+        console.error(error);
+        window.__CARD_READY__ = true;
+    }
+</script>
+
+</body>
+</html>

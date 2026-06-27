@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FEBEST Card</title>
+
+    <style>
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Regular.ttf');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Medium.ttf');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-SemiBold.ttf');
+            font-weight: 600;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        body {
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .card {
+            position: relative;
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #f3f3f3;
+        }
+
+        /* =======================
+           Затемняющий слой
+        ======================= */
+
+        .gray-rect {
+            position: absolute;
+            width: 900px;
+            height: 1200px;
+            background: rgba(0, 0, 0, 0.04);
+            z-index: 2;
+        }
+
+        /* =======================
+           Артикул
+        ======================= */
+
+        .article {
+            position: absolute;
+
+            left: 40px;
+            top: 233px;
+
+            padding: 4px 14px;
+
+            border: 3px solid #302729;
+            border-radius: 26px;
+
+            color: #302729;
+
+            font-size: 24px;
+            font-weight: 500;
+
+            z-index: 3;
+        }
+
+        /* =======================
+           Название
+        ======================= */
+
+        .title {
+            position: absolute;
+
+            left: 40px;
+            top: 288px;
+
+            width: 820px;
+
+            color: #2d2527;
+
+            font-size: 70px;
+            font-weight: 600;
+
+            line-height: 0.95;
+
+            text-transform: uppercase;
+
+            z-index: 3;
+        }
+
+        /* =======================
+           Подходит для
+        ======================= */
+
+        .fit-title {
+            position: absolute;
+
+            left: 40px;
+            top: 446px;
+
+            color: #555;
+
+            font-size: 25.89px;
+            font-weight: 500;
+
+            z-index: 3;
+        }
+
+        /* =======================
+           Список авто
+        ======================= */
+
+        .compatibility {
+            position: absolute;
+
+            left: 40px;
+            top: 500px;
+
+            width: 190px;
+
+            z-index: 3;
+        }
+
+        .car-block {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+
+            border-bottom: 1px solid #dddddd;
+        }
+        .car-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .car-brand {
+            position: relative;
+
+            padding-left: 28px;
+
+            font-size: 37.64px;
+            font-weight: 500;
+
+            color: #2d2527;
+
+            text-transform: uppercase;
+        }
+
+        .car-brand::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 9px;
+
+            width: 14px;
+            height: 26px;
+
+            background: #F93822;
+
+            border-radius: 11.0957px  0 11.0957px  0;
+        }
+
+        .car-models {
+
+            margin-top: 10px;
+
+            color: #6a6a6a;
+
+            font-size: 25.87px;
+            font-weight: 400;
+
+            line-height: 1.15;
+
+            text-transform: uppercase;
+        }
+
+        /* =======================
+           Изображение товара
+        ======================= */
+
+        .product-image {
+
+            position: absolute;
+
+            left: 250px;
+            right: 25px;
+
+            width: 625px;
+            height: 625px;
+
+            object-fit: contain;
+            object-position: center center;
+
+            z-index: 1;
+        }
+
+        /* =======================
+           логотип
+        ======================= */
+
+        .logo-image {
+
+            position: absolute;
+
+            width: 330px;
+            height: 85px;
+            top: 60px;
+            left: 40px;
+
+            object-fit: contain;
+
+            z-index: 4;
+        }
+
+        .gradient-line {
+            position: absolute;
+            left: 40px;
+            top: 165px;
+
+            width: 820px;
+            height: 3px;
+
+            background: linear-gradient(
+                90deg,
+                #F93822 0%,
+                rgba(249, 56, 34, 0) 100%
+            );
+        }
+
+        /* =======================
+           Футер
+        ======================= */
+
+        .footer{
+            position: absolute;
+            width: 868px;
+            height: 66px;
+            left: 16px;
+            top: 1118px;
+        }
+
+
+        /* =======================
+           Тень
+        ======================= */
+
+        .product-shadow {
+
+            position: absolute;
+
+            width: 278px;
+            height: 28px;
+
+            left: 445px;
+            top: 1035px;
+
+            background: radial-gradient(50% 50% at 50% 50%, #464646 30.29%, #C0C0C0 100%);
+
+            filter: blur(18px);
+
+            border-radius: 50%;
+
+            z-index: 1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img class="product-image">
+
+    <div class="shadow shadow-1"></div>
+    
+    <div class="shadow shadow-2"></div>
+
+    <div class="gray-rect"></div>
+
+    <img class="logo-image">
+
+    <div class="gradient-line"></div>
+
+    <img class="footer">
+
+    <div class="article"></div>
+
+    <div class="title"></div>
+
+    <div class="fit-title">
+        Подходит для:
+    </div>
+
+    <div class="compatibility"></div>
+
+
+</div>
+
+<script>
+    function fitTitleToTwoLines() {
+        const title = document.querySelector('.title');
+        const compatibility = document.querySelector('.compatibility');
+        const fitTitle = document.querySelector('.fit-title');
+        const productImage = document.querySelector('.product-image');
+
+        let fontSize = 68;
+
+        title.style.fontSize = fontSize + 'px';
+
+        const maxHeight = 150;
+
+        while (
+            title.scrollHeight > maxHeight &&
+            fontSize > 24
+        ) {
+            fontSize--;
+
+            title.style.fontSize = fontSize + 'px';
+        }
+
+        fitTitle.style.top = (446 + title.scrollHeight - 68)+'px';
+        compatibility.style.top = (500 + title.scrollHeight - 68)+'px';
+        productImage.style.top = (460 + title.scrollHeight - 68)+'px';
+        productImage.style.height = (625 - title.scrollHeight + 68)+'px';
+
+    }
+    try {
+
+        const data = window.__CARD_DATA__ || {};
+
+        /* Артикул */
+
+        document.querySelector('.article').textContent =
+            data.article || '!!АРТИКУЛ!!';
+
+        /* Название */
+
+        document.querySelector('.title').textContent =
+            data.title || '!!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! !!ЗАГОЛОВОК!! ';
+        fitTitleToTwoLines();
+
+        /* Фото товара */
+
+        if(data.productImage){
+            document.querySelector('.product-image').src =
+                data.productImage;
+        }
+
+        /* Логотип*/
+
+        if(data.logoImage){
+            document.querySelector('.logo-image').src =
+                data.logoImage;
+        }
+        else{
+            document.querySelector('.logo-image').src =
+                "images/logo.png";
+        }
+
+         /* Футер*/
+
+        if(data.footerImage){
+            document.querySelector('.footer').src =
+                data.footerImage;
+        }
+        else{
+            document.querySelector('.footer').src =
+                "images/footer1.png";
+        }
+
+        /* Совместимость */
+
+        const container =
+            document.querySelector('.compatibility');
+
+        const compatibility =
+            data.compatibility || [];
+
+        compatibility.forEach(item => {
+
+            const block =
+                document.createElement('div');
+
+            block.className =
+                'car-block';
+
+            const brand =
+                document.createElement('div');
+
+            brand.className =
+                'car-brand';
+
+            brand.textContent =
+                item.brand;
+
+            const models =
+                document.createElement('div');
+
+            models.className =
+                'car-models';
+
+            models.innerHTML =
+                item.models.join('<br>');
+
+            block.appendChild(brand);
+            block.appendChild(models);
+
+            container.appendChild(block);
+
+        });
+
+        window.__CARD_READY__ = true;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        window.__CARD_READY__ = true;
+
+    }
+
+</script>
+
+</body>
+</html>

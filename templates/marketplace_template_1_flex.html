@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FEBEST Card</title>
+
+    <style>
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Regular.ttf');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-Medium.ttf');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: 'Rubik';
+            src: url('./fonts/Rubik-SemiBold.ttf');
+            font-weight: 600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        body {
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .card {
+            position: relative;
+            width: 900px;
+            height: 1200px;
+            overflow: hidden;
+            background: #f3f3f3;
+        }
+
+        .gray-rect {
+            position: absolute;
+            inset: 0;
+            width: 900px;
+            height: 1200px;
+            background: rgba(0, 0, 0, 0.04);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .logo-image {
+            position: absolute;
+            width: 330px;
+            height: 85px;
+            top: 60px;
+            left: 40px;
+            object-fit: contain;
+            z-index: 4;
+        }
+
+        .gradient-line {
+            position: absolute;
+            left: 40px;
+            top: 165px;
+            width: 820px;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                #F93822 0%,
+                rgba(249, 56, 34, 0) 100%
+            );
+            z-index: 4;
+        }
+
+        .footer {
+            position: absolute;
+            width: 868px;
+            height: 66px;
+            left: 16px;
+            top: 1118px;
+            object-fit: contain;
+            z-index: 4;
+        }
+
+        /* =======================
+           Основная зона контента
+           Отступы между блоками теперь задаются через flex + gap
+        ======================= */
+
+        .content {
+            position: absolute;
+            left: 40px;
+            top: 233px;
+            width: 820px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            z-index: 3;
+        }
+
+        .article {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 4px 14px;
+            border: 3px solid #302729;
+            border-radius: 26px;
+
+            color: #302729;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        .title {
+            width: 820px;
+            margin-top: 26px;
+
+            color: #2d2527;
+            font-size: 70px;
+            font-weight: 600;
+            line-height: 0.95;
+            text-transform: uppercase;
+
+            white-space: normal;
+            overflow-wrap: normal;
+        }
+
+        .fit-title {
+            margin-top: 34px;
+
+            color: #555;
+            font-size: 25.89px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .main-row {
+            width: 820px;
+            margin-top: 24px;
+
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .compatibility {
+            width: 190px;
+            flex: 0 0 190px;
+        }
+
+        .car-block {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .car-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .car-brand {
+            position: relative;
+            padding-left: 28px;
+
+            font-size: 37.64px;
+            font-weight: 500;
+            color: #2d2527;
+            line-height: 1.05;
+            text-transform: uppercase;
+        }
+
+        .car-brand::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 14px;
+            height: 26px;
+            background: #F93822;
+            border-radius: 11.0957px 0 11.0957px 0;
+        }
+
+        .car-models {
+            margin-top: 10px;
+
+            color: #6a6a6a;
+            font-size: 25.87px;
+            font-weight: 400;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+
+        .main-content {
+    position: absolute;
+    left: 40px;
+    top: 233px;
+    right: 25px;
+    bottom: 82px; /* высота футера + отступ */
+
+    display: flex;
+    gap: 20px;
+}
+
+.left-column {
+    width: 220px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.product-container {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 0;      /* важно */
+    overflow: hidden;   /* не даст выйти за пределы */
+}
+
+        .product-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+
+            filter:
+                drop-shadow(0 118px 22px rgba(0, 0, 0, 0.16))
+                drop-shadow(0 138px 38px rgba(0, 0, 0, 0.08));
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="gray-rect"></div>
+
+    <img class="logo-image">
+
+    <div class="gradient-line"></div>
+
+    <img class="footer">
+
+    <div class="content">
+        <div class="article"></div>
+
+        <div class="title"></div>
+
+        <div class="fit-title">Подходит для:</div>
+
+        <div class="main-row">
+            <div class="compatibility"></div>
+
+            <div class="product-container">
+                <img class="product-image">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function getLineCount(element) {
+        const computed = getComputedStyle(element);
+        const lineHeight = parseFloat(computed.lineHeight);
+        const height = element.getBoundingClientRect().height;
+
+        if (!lineHeight || !height) {
+            return 1;
+        }
+
+        return Math.round(height / lineHeight);
+    }
+
+    function fitTitleToLines(maxLines = 2) {
+        const title = document.querySelector('.title');
+
+        let fontSize = 70;
+        const minFontSize = 38;
+
+        title.style.fontSize = fontSize + 'px';
+
+        while (getLineCount(title) > maxLines && fontSize > minFontSize) {
+            fontSize--;
+            title.style.fontSize = fontSize + 'px';
+        }
+    }
+
+    async function initCard() {
+        try {
+            const data = window.__CARD_DATA__ || {};
+
+            document.querySelector('.article').textContent =
+                data.article || '!!АРТИКУЛ!!';
+
+            document.querySelector('.title').textContent =
+                data.title || 'подушка двигателя правая (гидравлика)';
+
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+
+            fitTitleToLines(2);
+
+            document.querySelector('.product-image').src =
+                data.productImage || 'images/logo.png';
+
+            document.querySelector('.logo-image').src =
+                data.logoImage || 'images/logo.png';
+
+            document.querySelector('.footer').src =
+                data.footerImage || 'images/footer1.png';
+
+            const container = document.querySelector('.compatibility');
+            const compatibility = data.compatibility || [];
+
+            container.innerHTML = '';
+
+            compatibility.forEach(item => {
+                const block = document.createElement('div');
+                block.className = 'car-block';
+
+                const brand = document.createElement('div');
+                brand.className = 'car-brand';
+                brand.textContent = item.brand;
+
+                const models = document.createElement('div');
+                models.className = 'car-models';
+                models.innerHTML = item.models.join('<br>');
+
+                block.appendChild(brand);
+                block.appendChild(models);
+                container.appendChild(block);
+            });
+
+            window.__CARD_READY__ = true;
+        }
+        catch (error) {
+            console.error(error);
+            window.__CARD_READY__ = true;
+        }
+    }
+
+    initCard();
+</script>
+
+</body>
+</html>

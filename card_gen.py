@@ -13,7 +13,7 @@ start_time = datetime.now()
 df = pd.read_excel("data/data.xlsx")
 
 start_index = 0
-finished_index = 1000# len(df)
+finished_index = len(df)
 
 first_card_error = []
 second_cards_errors = []

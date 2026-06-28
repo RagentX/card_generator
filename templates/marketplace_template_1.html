@@ -177,7 +177,7 @@
 
             background: #F93822;
 
-            border-radius: 11.0957px  0 11.0957px  0;
+            border-radius: 12px  0 12px  0;
         }
 
         .car-models {
@@ -201,10 +201,10 @@
         .product-container {
             position: absolute;
 
-            left: 250px;
+            left: 300px;
             right: 25px;
 
-            width: 625px;
+            width: 575px;
             height: 625px;
 
             z-index: 0;
@@ -221,9 +221,6 @@
             object-fit: contain;
             object-position: center center;
 
-            filter:
-                drop-shadow(0 118px 22px rgba(0, 0, 0, 0.16))
-                drop-shadow(0 138px 38px rgba(0, 0, 0, 0.08));
 
             z-index: 0;
         }
@@ -348,6 +345,21 @@
         productContainer.style.height = (625 - height + 68) + 'px';
 
     }
+
+    function getStringLength(str) {
+
+        if (str.length === 0) {
+            return 0;
+        }
+
+        return Math.max(
+            ...str
+                .trim()
+                .split(/\s+/)
+                .map(word => word.length)
+        );
+    }
+
     try {
 
         const data = window.__CARD_DATA__ || {};
@@ -402,15 +414,26 @@
         const container =
             document.querySelector('.compatibility');
 
-        const compatibility =
-            data.compatibility ||
-            [
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-            ];
+        compatibility =
+        data.compatibility ||
+        [
+           {"brand":"VOLKSWAGEN","models":["Q7","Q7","Q7"]},
+           {"brand":"VOLKSWAG-sdg","models":["Q7","Q7","Q7"]},
+           {"brand":"TOYOTA","models":["Q7","Q7","Q7"]},
+        ];
+
+        maxLength = 0
 
         compatibility.forEach(item => {
+
+            item.brand = item.brand.replaceAll("-", " -");
+
+            const length = getStringLength(item.brand);
+            console.log(length);
+
+            if (length > maxLength) {
+                maxLength = length;
+            }
 
             const block =
                 document.createElement('div');
@@ -441,7 +464,17 @@
 
             container.appendChild(block);
 
+
+
         });
+
+        pixelsAdd = (maxLength - 6) * 23
+
+        const productContainer = document.querySelector('.product-container');
+
+        console.log(maxLength);
+
+
 
         window.__CARD_READY__ = true;
 

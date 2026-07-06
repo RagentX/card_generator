@@ -42,7 +42,7 @@
             width: 900px;
             height: 1200px;
             overflow: hidden;
-            background: #f3f3f3;
+            background: #ffffff;
         }
 
         .gray-rect {
@@ -158,22 +158,23 @@
         }
 
         .left-column {
-            width: 190px;
-            flex: 0 0 190px;
-
+			width: 190px;
+			max-width: 260px;
+			min-width: 190px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
 
         .compatibility {
-            width: 190px;
+            width: auto;
             margin-top: 24px;
             flex: 0 0 auto;
         }
 
         .car-block {
-            margin-bottom: 14px;
+            width: auto;
+			margin-bottom: 14px;
             padding-bottom: 14px;
             border-bottom: 1px solid #dddddd;
         }
@@ -187,7 +188,6 @@
         .car-brand {
             position: relative;
             padding-left: 28px;
-
             font-size: 37.64px;
             font-weight: 500;
             color: #2d2527;
@@ -223,7 +223,18 @@
             min-width: 0;
             min-height: 0;
             overflow: hidden;
+			background: #ffffff;
             z-index: 1;
+        }
+
+		.product-gray-rect {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.04);
+            z-index: 2;
+            pointer-events: none;
         }
 
         .product-image {
@@ -233,10 +244,6 @@
             height: 100%;
             object-fit: contain;
             object-position: center center;
-
-            filter:
-                drop-shadow(0 118px 22px rgba(0, 0, 0, 0.16))
-                drop-shadow(0 138px 38px rgba(0, 0, 0, 0.08));
         }
     </style>
 </head>
@@ -266,101 +273,119 @@
 
             <div class="product-container">
                 <img class="product-image">
+                <div class="product-gray-rect"><div>
+                </div>
+                </div>
             </div>
+
         </div>
     </div>
 
-</div>
+        <script>
+            function getLineCount(element) {
+                const computed = getComputedStyle(element);
+                const lineHeight = parseFloat(computed.lineHeight);
+                const height = element.getBoundingClientRect().height;
 
-<script>
-    function getLineCount(element) {
-        const computed = getComputedStyle(element);
-        const lineHeight = parseFloat(computed.lineHeight);
-        const height = element.getBoundingClientRect().height;
+                if (!lineHeight || !height) {
+                    return 1;
+                }
 
-        if (!lineHeight || !height) {
-            return 1;
-        }
-
-        return Math.round(height / lineHeight);
-    }
-
-    function fitTitleToLines(maxLines = 2) {
-        const title = document.querySelector('.title');
-
-        let fontSize = 70;
-        const minFontSize = 38;
-
-        title.style.fontSize = fontSize + 'px';
-
-        while (getLineCount(title) > maxLines && fontSize > minFontSize) {
-            fontSize--;
-            title.style.fontSize = fontSize + 'px';
-        }
-    }
-
-    async function initCard() {
-        try {
-            const data = window.__CARD_DATA__ || {};
-
-            document.querySelector('.article').textContent =
-                data.article || '!!АРТИКУЛ!!';
-
-            document.querySelector('.title').textContent =
-                data.title || 'подушка двигателя правая (гидравлика)';
-
-            if (document.fonts && document.fonts.ready) {
-                await document.fonts.ready;
+                return Math.round(height / lineHeight);
             }
 
-            fitTitleToLines(2);
+            function fitTitleToLines(maxLines = 2) {
+                const title = document.querySelector('.title');
 
-            document.querySelector('.product-image').src =
-                data.productImage || 'images/logo.png';
+                let fontSize = 70;
+                const minFontSize = 30;
 
-            document.querySelector('.logo-image').src =
-                data.logoImage || 'images/logo.png';
+                title.style.fontSize = fontSize + 'px';
 
-            document.querySelector('.footer').src =
-                data.footerImage || 'images/footer1.png';
+                while (getLineCount(title) > maxLines && fontSize > minFontSize) {
+                    fontSize--;
+                    title.style.fontSize = fontSize + 'px';
+                }
+                console.info(getLineCount(title));
+            }
 
-            const container = document.querySelector('.compatibility');
-            const compatibility = data.compatibility ||
-            [
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-               {"brand":"Audi","models":["Q7","Q7","Q7"]},
-            ];
+            function resizeLeftColumn() {
+                const leftColumn = document.querySelector('.left-column');
+                const brands = document.querySelectorAll('.car-brand');
 
-            container.innerHTML = '';
+                let maxWidth = 0;
 
-            compatibility.forEach(item => {
-                const block = document.createElement('div');
-                block.className = 'car-block';
+                brands.forEach(brand => {
+                    maxWidth = Math.max(maxWidth, brand.getBoundingClientRect().width);
+                });
 
-                const brand = document.createElement('div');
-                brand.className = 'car-brand';
-                brand.textContent = item.brand;
+                leftColumn.style.width = Math.ceil(maxWidth) + 'px';
+            }
 
-                const models = document.createElement('div');
-                models.className = 'car-models';
-                models.innerHTML = item.models.join('<br>');
+            async function initCard() {
+                try {
+                    const data = window.__CARD_DATA__ || {};
 
-                block.appendChild(brand);
-                block.appendChild(models);
-                container.appendChild(block);
-            });
+                    document.querySelector('.article').textContent =
+                        data.article || '!!АРТИКУЛ!!';
 
-            window.__CARD_READY__ = true;
-        }
-        catch (error) {
-            console.error(error);
-            window.__CARD_READY__ = true;
-        }
-    }
+                    document.querySelector('.title').textContent =
+                        data.title || 'подушка двигателя правая праваяправая правая правая (гидравлика)';
 
-    initCard();
-</script>
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
 
+                    fitTitleToLines(2);
+
+                    document.querySelector('.product-image').src =
+                        data.productImage || 'images/test.png';
+
+                    document.querySelector('.logo-image').src =
+                        data.logoImage || 'images/logo.png';
+
+                    document.querySelector('.footer').src =
+                        data.footerImage || 'images/footer1.png';
+
+                    const container = document.querySelector('.compatibility');
+                    const compatibility = data.compatibility ||
+                    [
+                       {"brand":"VOLKSWAGEN","models":["Q7","Q7","Q7"]},
+                       {"brand":"Audi","models":["Q7","Q7","Q7"]},
+                       {"brand":"Audi","models":["Q7","Q7","Q7"]},
+                    ];
+
+                    container.innerHTML = '';
+
+                    compatibility.forEach(item => {
+                        const block = document.createElement('div');
+                        block.className = 'car-block';
+
+                        const brand = document.createElement('div');
+                        brand.className = 'car-brand';
+                        brand.textContent = item.brand;
+
+                        const models = document.createElement('div');
+                        models.className = 'car-models';
+                        models.innerHTML = item.models.join('<br>');
+
+                        block.appendChild(brand);
+                        block.appendChild(models);
+                        container.appendChild(block);
+                    });
+
+                    resizeLeftColumn();
+
+                    window.__CARD_READY__ = true;
+                }
+                catch (error) {
+                    console.error(error);
+                    window.__CARD_READY__ = true;
+                }
+            }
+
+            initCard();
+        </script>
+</div>
 </body>
 </html>

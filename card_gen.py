@@ -31,10 +31,7 @@ for i in range(start_index, finished_index):
     group = row["Группа"]
     name = row["Название"]
     type = row["Тип"]
-    features = row["Особенности"]
-    axel = row["Назначение"]
-    side = row["Сторона"]
-    inner_d = row["ВнутреннийДиаметр"]
+
 
     try:
         print(f"{i+1}/{finished_index} {art}")

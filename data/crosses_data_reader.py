@@ -1,5 +1,4 @@
 import json
-import pandas as pd
 
 def get_brand_models_by_article(df, article):
     TOP_MODELS = 3

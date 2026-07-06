@@ -9,33 +9,11 @@ FILTER_FILE = Path("specifications_parsing_name.json")
 
 
 def normalize_name(value: str) -> str:
-    """Нормализация нужна, чтобы не зависеть от регистра и лишних пробелов."""
     return " ".join(str(value).strip().lower().split())
 
 
 def load_spec_rules(path: Path) -> dict[str, dict]:
-    """
-    Поддерживаемая структура specifications_parsing_name.json:
 
-    {
-      "исходное название характеристики": {
-        "name": "Название для вывода",
-        "enabled": true,
-        "order": 10
-      }
-    }
-
-    Минимальный вариант:
-
-    {
-      "диаметр [мм]": "ДИАМЕТР, ММ",
-      "длина [мм]": "ДЛИНА, ММ"
-    }
-
-    Для совместимости старый формат-список тоже работает:
-
-    ["диаметр [мм]", "длина [мм]"]
-    """
     with open(path, "r", encoding="utf-8") as f:
         raw_rules = json.load(f)
 
